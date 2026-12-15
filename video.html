@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎬 Video Mô Phỏng: Học Thuộc 14 Công Thức Chương 3 KTCT trong 5 Phút</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --panel: #151c2c;
+    --panel2: #1e293b;
+    --border: #2a3750;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --yt-red: #ef4444;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --purple: #c084fc;
+    --pink: #f472b6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .yt-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+  .yt-pill { background: var(--yt-red); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 13px; }
+  .back-link {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel2);
+  }
+  .back-link:hover { border-color: var(--blue); }
+
+  .layout {
+    max-width: 1320px;
+    margin: 18px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 18px;
+    align-items: start;
+  }
+  .player-card {
+    background: #050811;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 20% 20%, #16233b 0%, #090e1a 70%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 30px 76px;
+  }
+  .stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--yellow);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .stage-title {
+    font-size: clamp(18px, 2.3vw, 27px);
+    font-weight: 900;
+    color: #fff;
+    margin: 8px 0 4px;
+    line-height: 1.25;
+  }
+  .stage-visual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 6px 0;
+  }
+
+  /* Subtitles */
+  .subtitle-bar {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 14px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .subtitle-text {
+    display: inline-block;
+    background: rgba(2, 6, 23, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #f8fafc;
+    font-size: clamp(13.5px, 1.35vw, 16.5px);
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 10px;
+    line-height: 1.45;
+    max-width: 92%;
+  }
+
+  /* Controls like YouTube */
+  .controls {
+    background: #0d1322;
+    padding: 10px 16px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .scrub-wrap {
+    position: relative;
+    height: 10px;
+    background: #233049;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .scrub-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--yt-red), #fb7185);
+    border-radius: 999px;
+    transition: width 0.15s linear;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cbtn {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cbtn:hover { border-color: var(--blue); color: var(--blue); }
+  .cbtn-play { background: var(--yt-red); border-color: var(--yt-red); color: #fff; min-width: 112px; }
+  .cbtn-play:hover { filter: brightness(1.1); color: #fff; }
+  .time-lbl { font-family: monospace; font-size: 13.5px; color: var(--muted); }
+
+  /* Video description & quick formula strip */
+  .video-info {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  .video-info h1 { font-size: 19px; margin: 0 0 8px; color: #fff; }
+  .video-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .key-formula-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kf-chip {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+
+  /* Sidebar Chapters */
+  .sidebar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .sb-head { font-weight: 800; font-size: 15px; margin-bottom: 10px; color: #fff; }
+  .chap-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 11px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chap-item:hover { border-color: var(--blue); }
+  .chap-item.active {
+    border-color: var(--yt-red);
+    background: rgba(239, 68, 68, 0.12);
+  }
+  .chap-num {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #0b0f19;
+    color: var(--yellow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .chap-title { font-weight: 700; font-size: 13.5px; color: #fff; }
+  .chap-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Animated Visual Components */
+  .anim-pop { animation: popIn 0.45s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .pulse { animation: pulseGlow 1.8s infinite; }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); }
+    50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+  }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  .vcard {
+    background: rgba(30, 41, 59, 0.9);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .vcard .icon { font-size: 32px; margin-bottom: 6px; }
+  .vcard .sym { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+  .vcard .lbl { font-size: 13.5px; font-weight: 700; color: #fff; }
+  .vcard .desc { font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+  .vc-blue { border-color: var(--blue); }
+  .vc-blue .sym { color: var(--blue); }
+  .vc-green { border-color: var(--green); }
+  .vc-green .sym { color: var(--green); }
+  .vc-yellow { border-color: var(--yellow); background: rgba(251,191,36,0.1); }
+  .vc-yellow .sym { color: var(--yellow); }
+  .vc-red { border-color: var(--yt-red); background: rgba(239,68,68,0.1); }
+  .vc-red .sym { color: #fca5a5; }
+  .vc-purple { border-color: var(--purple); }
+  .vc-purple .sym { color: var(--purple); }
+
+  .formula-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 2px solid var(--yellow);
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-size: clamp(18px, 2.2vw, 28px);
+    font-weight: 900;
+    color: var(--yellow);
+    margin-top: 12px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.15;
+    margin: 0 4px;
+  }
+  .frac .num { border-bottom: 2.5px solid currentColor; padding: 0 8px 3px; }
+  .frac .den { padding: 3px 8px 0; }
+
+  .split-bar {
+    width: 100%;
+    max-width: 680px;
+    height: 62px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    border: 2px solid var(--border);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .sb-left {
+    width: 50%;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #06121f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sb-right {
+    width: 50%;
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    color: #1c1002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bars-3 {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 28px;
+    height: 185px;
+    width: 100%;
+    padding-bottom: 6px;
+  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; width: 120px; }
+  .bar-fill {
+    width: 74px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 8px;
+    font-weight: 900;
+    color: #0b0f19;
+    transition: height 0.9s cubic-bezier(.22,1,.36,1);
+  }
+  .bar-lbl { margin-top: 8px; font-size: 13px; font-weight: 700; text-align: center; }
+
+  .cycle-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .cycle-box {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: rgba(56, 189, 248, 0.08);
+    text-align: center;
+  }
+  .cycle-plus { font-size: 28px; font-weight: 900; color: var(--yellow); }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .cards-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="yt-brand">
+    <span class="yt-pill">▶ KTCT Tube</span>
+    <span>Video Mô Phỏng: Thuộc Lòng 14 Công Thức Chương 3 Qua Câu Chuyện Quán Cà Phê</span>
+  </div>
+  <a class="back-link" href="quiz.html">← Quay lại Làm Trắc Nghiệm (1.110 câu)</a>
+</header>
+
+<main class="layout">
+  <div>
+    <div class="player-card">
+      <div class="stage" id="stage">
+        <div>
+          <div class="stage-badge" id="sceneBadge">CẢNH 1 / 6 · CÂU CHUYỆN 100 TRIỆU</div>
+          <div class="stage-title" id="sceneTitle">Bấm ▶ Phát để bắt đầu bài giảng mô phỏng!</div>
+        </div>
+        <div class="stage-visual" id="stageVisual"></div>
+        <div class="subtitle-bar">
+          <div class="subtitle-text" id="subtitleText">Nhấn nút ▶ Phát video (hoặc phím Space) để nghe giảng & xem hoạt ảnh từng bước.</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="scrub-wrap" id="scrubBar" title="Bấm để tua đến phân cảnh">
+          <div class="scrub-fill" id="scrubFill"></div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-left">
+            <button class="cbtn cbtn-play" id="playBtn">▶ Phát video</button>
+            <button class="cbtn" id="prevStepBtn">⏮ Bước trước</button>
+            <button class="cbtn" id="nextStepBtn">⏭ Bước sau</button>
+            <span class="time-lbl" id="stepCounter">Bước 1 / 18</span>
+          </div>
+          <div class="ctrl-right">
+            <button class="cbtn" id="voiceBtn">🔊 Giọng đọc: BẬT</button>
+            <button class="cbtn" id="speedBtn">⏩ Tốc độ: 1x</button>
+            <button class="cbtn" id="subBtn">💬 Phụ đề: BẬT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-info">
+      <h1>Học thuộc 100% 14 Công Thức & 26 Ký Hiệu Chương 3 KTCT không cần học vẹt (Ví dụ Quán Cà Phê 100 Triệu)</h1>
+      <div class="video-meta">Mô phỏng tương tác 6 phân cảnh (18 bước giảng) · Tự động đọc tiếng Việt + Phụ đề đồng bộ · Phím tắt: <strong>Space</strong> (Phát/Dừng), <strong>← / →</strong> (Chuyển bước)</div>
+      <div class="key-formula-strip" id="formulaStrip"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sb-head">📑 Các phân cảnh trong Video</div>
+    <div id="chapterList"></div>
+  </aside>
+</main>
+
+<script>
+const SCENES = [
+  {
+    id: 0,
+    chapTitle: "1. Mở Quán Cà Phê 100tr → 4 Loại Tư Bản",
+    chapSub: "c₁, c₂, c, v, k = c+v, G = c+v+m",
+    badge: "PHẦN 1 / 6 · MỞ QUÁN CÀ PHÊ 100 TRIỆU",
+    formulas: ["k = c + v", "c = c₁ + c₂", "G = c + v + m", "T' = T + ΔT"],
+    steps: [
+      {
+        title: "Giả sử bạn bỏ 100 triệu mở quán cà phê!",
+        sub: "Đừng học vẹt 14 công thức rời rạc! Hãy nhớ ĐÚNG 1 câu chuyện: Bạn bỏ 100 triệu (gọi là chi phí k) mở một quán cà phê.",
+        html: `
+          <div class="anim-pop" style="text-align:center;">
+            <div style="font-size:64px;">☕💰</div>
+            <div class="formula-hero">Vốn ứng trước: k = 100 triệu</div>
+            <div style="margin-top:10px;color:#94a3b8;font-size:15px;">100 triệu này chia làm 3 túi tiền duy nhất…</div>
+          </div>`
+      },
+      {
+        title: "Chia 100 triệu thành 3 túi: c₁ (Máy), c₂ (Hạt), v (Lương)",
+        sub: "Túi 1: Máy pha cà phê 50 triệu gọi là c1 (dùng nhiều năm nên là Cố định). Túi 2: Hạt cà phê, sữa 30 triệu gọi là c2. Túi 3: Tiền lương barista 20 triệu gọi là v.",
+        html: `
+          <div class="cards-3">
+            <div class="vcard vc-blue anim-pop">
+              <div class="icon">⚙️</div>
+              <div class="sym">c₁ = 50tr</div>
+              <div class="lbl">Máy pha cà phê</div>
+              <div class="desc"><strong>Bất biến + Cố định</strong><br>Chuyển giá trị dần dần nhiều năm</div>
+            </div>
+            <div class="vcard vc-green anim-pop" style="animation-delay:.12s">
+              <div class="icon">🫘</div>
+              <div class="sym">c₂ = 30tr</div>
+              <div class="lbl">Hạt cà phê, sữa</div>
+              <div class="desc"><strong>Bất biến + Lưu động</strong><br>Hết sạch trong 1 đợt bán (BẪY #1!)</div>
+            </div>
+            <div class="vcard vc-yellow pulse anim-pop" style="animation-delay:.24s">
+              <div class="icon">👨‍🍳</div>
+              <div class="sym">v = 20tr</div>
+              <div class="lbl">Lương Barista</div>
+              <div class="desc"><strong>Khả biến + Lưu động</strong><br>DUY NHẤT ĐẺ RA THẶNG DƯ m!</div>
+            </div>
+          </div>`
+      },
+      {
+        title: "Chốt 3 công thức nền tảng: k, G và T'",
+        sub: "Gom Máy c1 + Hạt c2 thành Tư bản bất biến c = 80 triệu. Vậy Chi phí k = c + v = 100 triệu. Khi barista làm dôi ra 20 triệu thặng dư m, tổng giá trị G = c + v + m = 120 triệu!",
+        html: `
+          <div class="anim-pop" style="text-align:center;width:100%;">
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <div class="formula-hero" style="border-color:#38bdf8;color:#38bdf8;">k = c + v = 80 + 20 = 100tr</div>
+              <div class="formula-hero">G = c + v + m = 80 + 20 + 20 = 120tr</div>
+            </div>
+            <div style="margin-top:14px;font-size:16px;color:#34d399;font-weight:700;">
+              💡 Công thức chung: T' = T + ΔT &nbsp;(120tr = 100tr + 20tr, với ΔT = m)
+            </div>
+          </div>`
+      }
+    ]
+  },
+  {
+    id: 1,
+    chapTitle: "2. Ngày làm 8 tiếng → m' và M",
+    chapSub: "m' = (m/v)×100% = (t'/t)×100%, M = m'×V",
+    badge: "PHẦN 2 / 6 · ĐO LƯỜNG GIÁ TRỊ THẶNG DƯ",
+    formulas: ["m' = (m / v) × 100%", "m' = (t' / t) × 100%", "M = m' × V"],
+    steps: [
+      {
+        title: "Cắt đôi ngày làm 8 giờ của Barista: t và t'",
+        sub: "Barista làm 8 giờ một ngày. 4 giờ đầu (ký hiệu t) đã pha đủ ly cà phê trả lương 20 triệu cho chính họ. 4 giờ sau (ký hiệu t phẩy) là làm dôi ra 20 triệu thặng dư m cho chủ quán!",
+        html: `
+          <div class="anim-pop" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;">
+            <div class="split-bar">
+              <div class="sb-left">t = 4 giờ tất yếu → Tạo ra v (20tr)</div>
+              <div class="sb-right">t' = 4 giờ thặng dư → Tạo ra m (20tr)</div>
+            </div>
+            <div style="font-size:15px;color:#e2e8f0;">Ngày lao động = <strong style="color:#38bdf8;">t</strong> (trả lương) + <strong style="color:#fbbf24;">t'</strong> (tạo thặng dư m)</div>
+          </div>`
+      },
+      {
+        title: "Công thức Tỷ suất giá trị thặng dư (m') — Nhớ MẪU CHỈ CÓ v!",
+        sub: "Vì CHỈ CÓ sức lao động v mới đẻ ra m, nên Tỷ suất giá trị thặng dư m phẩy lấy m chia cho v nhân 100 phần trăm — cũng đúng bằng t phẩy chia t nhân 100 phần trăm. Ở đây 20 chia 20 bằng 100 phần trăm!",
+        html: `
+          <div class="anim-pop" style="text-align:center;">
+            <div class="formula-hero">
+              m' = <span class="frac"><span class="num">m</span><span class="den" style="color:#38bdf8;">v</span></span> × 100%
+              &nbsp;=&nbsp;
+              <span class="frac"><span class="num">t'</span><span class="den" style="color:#38bdf8;">t</span></span> × 100%
+            </div>
+            <div style="margin-top:14px;font-size:16px;color:#fca5a5;font-weight:700;">
+              ⚠️ ĐO TRÌNH ĐỘ BÓC LỘT — Mẫu số CHỈ CÓ v (tuyệt đối KHÔNG có c!)
+            </div>
+          </div>`
+      },
+      {
+        title: "Công thức Khối lượng giá trị thặng dư (M = m' × V)",
+        sub: "Muốn biết cả chuỗi quán có 100 nhân viên thu tổng cộng bao nhiêu tiền thặng dư, ta nhân m phẩy với Tổng quỹ lương V. Công thức siêu ngắn: M lớn bằng m phẩy nhân V lớn — phản ánh QUY MÔ bóc lột!",
+        html: `
+          <div class="anim-pop" style="text-align:center;">
+            <div class="formula-hero" style="border-color:#34d399;color:#34d399;">M = m' × V</div>
+            <div style="margin-top:12px;font-size:15.5px;color:#e2e8f0;">
+              Ví dụ nhẩm: 100 nhân viên × 5$ lương/ngày ⇒ <strong>V = 500$</strong><br>
+              Với <strong>m' = 200%</strong> ⇒ <strong>M = 200% × 500$ = 1.000$</strong> (Đo <strong>QUY MÔ</strong> bóc lột)
+            </div>
+          </div>`
+      }
+    ]
+  },
+  {
+    id: 2,
+    chapTitle: "3. Đồng hồ Chu chuyển → ch và n",
+    chapSub: "ch = TG SX + TG LT · n = CH / ch",
+    badge: "PHẦN 3 / 6 · TỐC ĐỘ CHU CHUYỂN TƯ BẢN",
+    formulas: ["ch = TG SX + TG lưu thông", "n = CH / ch"],
+    steps: [
+      {
+        title: "1 vòng quay đồng vốn (ch) đi qua 2 chặng: Xưởng + Chợ",
+        sub: "Thời gian 1 vòng chu chuyển (ch nhỏ) bằng Thời gian nằm trong Xưởng sản xuất cộng Thời gian nằm ngoài Chợ lưu thông. Trong xưởng gồm lao động, gián đoạn và dự trữ; ngoài chợ gồm mua, bán và vận chuyển.",
+        html: `
+          <div class="cycle-ring anim-pop">
+            <div class="cycle-box">
+              <div style="font-size:28px;">🏭</div>
+              <div style="font-weight:800;color:#38bdf8;font-size:16px;">Thời gian Sản xuất</div>
+              <div style="font-size:13px;color:#cbd5e1;margin-top:6px;">TG lao động + TG gián đoạn (ủ/phơi) + TG dự trữ kho</div>
+            </div>
+            <div class="cycle-plus">+</div>
+            <div class="cycle-box" style="border-color:#34d399;background:rgba(52,211,153,0.08);">
+              <div style="font-size:28px;">🚚</div>
+              <div style="font-weight:800;color:#34d399;font-size:16px;">Thời gian Lưu thông</div>
+              <div style="font-size:13px;color:#cbd5e1;margin-top:6px;">TG mua + TG bán + TG vận chuyển</div>
+            </div>
+          </div>`
+      },
+      {
+        title: "Tốc độ chu chuyển: n = CH / ch (Cả năm chia 1 vòng)",
+        sub: "Nhớ mẹo cực dễ: CH viết HOA là Cả năm (12 tháng). ch viết thường là 1 vòng nhỏ. Lấy Cả năm chia 1 vòng ra số vòng quay trong năm! Ví dụ 1 vòng mất 3 tháng thì 1 năm quay 12 chia 3 bằng 4 vòng!",
+        html: `
+          <div class="anim-pop" style="text-align:center;">
+            <div class="formula-hero">
+              n = <span class="frac"><span class="num">CH (12 tháng)</span><span class="den">ch (1 vòng)</span></span>
+            </div>
+            <div style="margin-top:14px;font-size:16px;color:#34d399;font-weight:700;">
+              🔄 Mẹo: CHỮ HOA (Cả năm = 12 tháng) ở trên ÷ chữ thường (1 vòng) ở dưới!<br>
+              <span style="color:#e2e8f0;font-weight:500;">Ví dụ: ch = 3 tháng ⇒ n = 12 ÷ 3 = 4 vòng/năm</span>
+            </div>
+          </div>`
+      }
+    ]
+  },
+  {
+    id: 3,
+    chapTitle: "4. BẪY ĐỀ THI SỐ 1: m' vs p' (p' < m')",
+    chapSub: "p = G−k · p' = p/(c+v)×100% · 4 nhân tố p'",
+    badge: "PHẦN 4 / 6 · BẪY KINH ĐIỂN NHẤT: m' VS p'",
+    formulas: ["p = G − k", "p' = [p / (c + v)] × 100%", "p' < m'"],
+    steps: [
+      {
+        title: "So kè trực diện: m' chia cho v, còn p' chia cho TỔNG (c + v)!",
+        sub: "Đây là bẫy 90% sinh viên hay nhầm! Cùng quán cà phê 80c + 20v + 20m: m phẩy chỉ chia cho v nên ra 100 phần trăm. Còn Tỷ suất lợi nhuận p phẩy phải chia cho TOÀN BỘ vốn 100 triệu (c + v) nên chỉ ra 20 phần trăm!",
+        html: `
+          <div class="cards-3" style="grid-template-columns:1fr 1fr;max-width:740px;">
+            <div class="vcard vc-yellow anim-pop">
+              <div class="sym">m' = <span class="frac"><span class="num">m</span><span class="den">v</span></span> × 100%</div>
+              <div class="lbl">Tỷ suất GTTD (Trình độ bóc lột)</div>
+              <div class="desc" style="font-size:15px;color:#fbbf24;font-weight:800;">= 20 / 20 × 100% = 100%</div>
+            </div>
+            <div class="vcard vc-blue anim-pop" style="animation-delay:.15s">
+              <div class="sym">p' = <span class="frac"><span class="num">p</span><span class="den">c + v</span></span> × 100%</div>
+              <div class="lbl">Tỷ suất Lợi nhuận (Mức doanh lợi)</div>
+              <div class="desc" style="font-size:15px;color:#38bdf8;font-weight:800;">= 20 / (80+20) × 100% = 20%</div>
+            </div>
+          </div>`
+      },
+      {
+        title: "Hệ quả vàng: Khi bán đúng giá trị (p = m), LUÔN CÓ p' < m'!",
+        sub: "Vì mẫu số của p phẩy là c cộng v luôn lớn hơn v, nên tỷ suất lợi nhuận p phẩy luôn nhỏ hơn tỷ suất giá trị thặng dư m phẩy. Ngoài ra còn có 4 nhân tố làm thay đổi p phẩy.",
+        html: `
+          <div class="anim-pop" style="text-align:center;width:100%;">
+            <div class="formula-hero" style="border-color:#f472b6;color:#f472b6;">p' &lt; m' &nbsp;&nbsp;|&nbsp;&nbsp; p = G − k</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:680px;margin:14px auto 0;text-align:left;font-size:13.5px;">
+              <div class="vcard vc-green" style="padding:9px 12px;text-align:left;">📈 <strong>m' tăng</strong> ⇒ p' <strong>TĂNG</strong> (thuận)</div>
+              <div class="vcard vc-red" style="padding:9px 12px;text-align:left;">📉 <strong>c/v tăng</strong> (tự động hóa) ⇒ p' <strong>GIẢM</strong> (nghịch)</div>
+              <div class="vcard vc-green" style="padding:9px 12px;text-align:left;">📈 <strong>Tốc độ n tăng</strong> ⇒ p' <strong>TĂNG</strong> (thuận)</div>
+              <div class="vcard vc-green" style="padding:9px 12px;text-align:left;">📈 <strong>Tiết kiệm c</strong> (giảm c) ⇒ p' <strong>TĂNG</strong></div>
+            </div>
+          </div>`
+      }
+    ]
+  },
+  {
+    id: 4,
+    chapTitle: "5. 3 Ngành bình thông nhau → p̄', p̄, GCSX",
+    chapSub: "p̄' = Σm/Σ(c+v)×100% · p̄ = p̄'×k · GCSX = k+p̄",
+    badge: "PHẦN 5 / 6 · LỢI NHUẬN BÌNH QUÂN & GIÁ CẢ SẢN XUẤT",
+    formulas: ["p̄' = [Σm / Σ(c+v)] × 100%", "p̄ = p̄' × k", "GCSX = k + p̄"],
+    steps: [
+      {
+        title: "Trước cạnh tranh: 3 ngành cùng vốn 100 nhưng p' lệch nhau!",
+        sub: "Nhìn 3 ngành cùng bỏ vốn 100: Cơ khí lãi 20 phần trăm, Dệt lãi 30 phần trăm, Da lãi 40 phần trăm. Tư bản sẽ tự do rút khỏi ngành Cơ khí lãi thấp để đổ sang ngành Da lãi cao!",
+        html: `
+          <div class="bars-3 anim-pop">
+            <div class="bar-col">
+              <div class="bar-fill" style="height:75px;background:#38bdf8;">20%</div>
+              <div class="bar-lbl">Cơ khí<br><span style="color:#94a3b8;font-weight:500;">80c + 20v</span></div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:112px;background:#34d399;">30%</div>
+              <div class="bar-lbl">Dệt<br><span style="color:#94a3b8;font-weight:500;">70c + 30v</span></div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:150px;background:#fbbf24;">40%</div>
+              <div class="bar-lbl">Da<br><span style="color:#94a3b8;font-weight:500;">60c + 40v</span></div>
+            </div>
+          </div>`
+      },
+      {
+        title: "Sau cạnh tranh giữa các ngành: 3 cột san bằng nhau = 30% (p̄')!",
+        sub: "Cạnh tranh giữa các ngành giống như bình thông nhau — kéo tỷ suất lợi nhuận cả 3 ngành về mức bình quân 30 phần trăm! Tổng m là 90 chia tổng vốn 300 bằng 30 phần trăm. Từ đó có p ngang bằng p ngang phẩy nhân k, và Giá cả sản xuất bằng k cộng p ngang!",
+        html: `
+          <div class="anim-pop" style="width:100%;text-align:center;">
+            <div class="bars-3" style="height:135px;">
+              <div class="bar-col"><div class="bar-fill" style="height:105px;background:#34d399;">30%</div><div class="bar-lbl">Cơ khí</div></div>
+              <div class="bar-col"><div class="bar-fill" style="height:105px;background:#34d399;">30%</div><div class="bar-lbl">Dệt</div></div>
+              <div class="bar-col"><div class="bar-fill" style="height:105px;background:#34d399;">30%</div><div class="bar-lbl">Da</div></div>
+            </div>
+            <div class="formula-hero" style="font-size:clamp(15px,1.7vw,21px);margin-top:8px;">
+              p̄' = <span class="frac"><span class="num">Σm</span><span class="den">Σ(c+v)</span></span> × 100% = 30% &nbsp;|&nbsp; p̄ = p̄' × k = 30 &nbsp;|&nbsp; GCSX = k + p̄ = 130
+            </div>
+          </div>`
+      }
+    ]
+  },
+  {
+    id: 5,
+    chapTitle: "6. Lợi tức (z') & Địa tô (ĐTCL, ĐTTĐ, Giá đất)",
+    chapSub: "z' = z/TBCV×100% · Giá đất = Địa tô / Lãi suất NH",
+    badge: "PHẦN 6 / 6 · LỢI TỨC & ĐỊA TÔ TƯ BẢN CHỦ NGHĨA",
+    formulas: ["z' = (z / TBCV) × 100%", "ĐTCL = GCSX chung − GCSX cá biệt", "Giá đất = Địa tô / Lãi suất NH"],
+    steps: [
+      {
+        title: "Lợi tức (z) là 1 miếng nhỏ cắt từ Lợi nhuận bình quân (p̄)",
+        sub: "Nếu bạn đi vay tiền ngân hàng để mở quán, bạn phải trích một phần lợi nhuận bình quân trả lãi — đó là Lợi tức z. Luôn nhớ giới hạn 0 nhỏ hơn z nhỏ hơn p ngang, và Tỷ suất lợi tức z phẩy bằng z chia Tư bản cho vay nhân 100 phần trăm!",
+        html: `
+          <div class="anim-pop" style="text-align:center;">
+            <div style="font-size:48px;">🏦 ➔ 💵</div>
+            <div class="formula-hero">
+              z' = <span class="frac"><span class="num">z (Lợi tức)</span><span class="den">TBCV (Vốn vay)</span></span> × 100%
+            </div>
+            <div style="margin-top:12px;font-size:15.5px;color:#38bdf8;font-weight:700;">
+              📌 Giới hạn vàng: 0 &lt; z &lt; p̄ &nbsp;và&nbsp; 0 &lt; z' &lt; p̄' &nbsp;|&nbsp; Công thức vận động: T – T' (T' = T + z)
+            </div>
+          </div>`
+      },
+      {
+        title: "Địa tô chênh lệch (lấy ĐẤT XẤU NHẤT làm chuẩn) & Địa tô tuyệt đối",
+        sub: "Trong nông nghiệp, giá cả sản xuất chung luôn tính theo ruộng ĐẤT XẤU NHẤT. Đất tốt hơn (ĐTCL 1) hoặc thâm canh (ĐTCL 2) có chi phí rẻ hơn nên ăn phần chênh lệch! Còn Địa tô tuyệt đối thì đất xấu mấy cũng phải nộp vì cấu tạo hữu cơ nông nghiệp thấp hơn công nghiệp.",
+        html: `
+          <div class="cards-3" style="grid-template-columns:1fr 1fr;max-width:760px;">
+            <div class="vcard vc-green anim-pop">
+              <div class="icon">🌾</div>
+              <div class="sym" style="font-size:17px;">ĐTCL = GCSX chung − GCSX cá biệt</div>
+              <div class="desc"><strong>ĐTCL I:</strong> Màu mỡ tự nhiên / gần đường<br><strong>ĐTCL II:</strong> Do đầu tư thâm canh<br><em>(Chuẩn chung tính theo đất XẤU NHẤT)</em></div>
+            </div>
+            <div class="vcard vc-purple anim-pop" style="animation-delay:.15s">
+              <div class="icon">🪨</div>
+              <div class="sym" style="font-size:17px;">ĐTTĐ = GT nông sản − GCSX chung</div>
+              <div class="desc">Thu trên <strong>MỌI THỨ ĐẤT</strong> (kể cả đất xấu nhất)<br>Do <strong>c/v nông nghiệp &lt; công nghiệp</strong></div>
+            </div>
+          </div>`
+      },
+      {
+        title: "Công thức chốt hạ #14: Giá cả ruộng đất = Địa tô ÷ Lãi suất NH",
+        sub: "Công thức cuối cùng cực hay ra thi: Giá cả ruộng đất bằng Địa tô chia cho Lãi suất ngân hàng! Địa tô càng cao giá đất càng tăng; lãi suất ngân hàng tăng thì giá đất giảm. Xong trọn 14 công thức — giờ bấm sang làm 100 câu Công thức Ch.3 để khóa chặt trí nhớ nhé!",
+        html: `
+          <div class="anim-pop" style="text-align:center;">
+            <div class="formula-hero" style="border-color:#34d399;color:#34d399;">
+              Giá cả ruộng đất = <span class="frac"><span class="num">Địa tô</span><span class="den">Lãi suất ngân hàng</span></span>
+            </div>
+            <div style="margin-top:14px;font-size:15.5px;color:#e2e8f0;">
+              Ví dụ nhẩm: Địa tô <strong>50 triệu/năm</strong>, lãi suất ngân hàng <strong>5%/năm</strong><br>
+              ⇒ Giá đất = <strong>50 ÷ 5% = 1.000 triệu (1 tỷ)</strong> 🎉
+            </div>
+          </div>`
+      }
+    ]
+  }
+];
+
+// Flatten steps
+const FLAT = [];
+SCENES.forEach((sc, sIdx) => {
+  sc.steps.forEach((st, stIdx) => {
+    FLAT.push({ sceneIdx: sIdx, stepInScene: stIdx, scene: sc, step: st });
+  });
+});
+
+let cur = 0;
+let playing = false;
+let voiceOn = true;
+let subOn = true;
+const SPEEDS = [0.85, 1, 1.25, 1.5];
+let speedIdx = 1;
+let autoTimer = null;
+
+const $ = id => document.getElementById(id);
+
+function renderChapterList() {
+  const box = $('chapterList');
+  box.innerHTML = '';
+  SCENES.forEach((sc, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'chap-item' + (FLAT[cur].sceneIdx === idx ? ' active' : '');
+    btn.innerHTML = `<span class="chap-num">${idx + 1}</span><div><div class="chap-title">${sc.chapTitle}</div><div class="chap-sub">${sc.chapSub}</div></div>`;
+    btn.onclick = () => {
+      const target = FLAT.findIndex(x => x.sceneIdx === idx);
+      if (target >= 0) { cur = target; renderStep(playing); }
+    };
+    box.appendChild(btn);
+  });
+}
+
+function stopPlaybackTimers() {
+  if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function renderStep(speakNow) {
+  stopPlaybackTimers();
+  const item = FLAT[cur];
+  $('sceneBadge').textContent = item.scene.badge;
+  $('sceneTitle').textContent = item.step.title;
+  $('stageVisual').innerHTML = item.step.html;
+  $('subtitleText').textContent = item.step.sub;
+  $('subtitleText').style.display = subOn ? 'inline-block' : 'none';
+  $('stepCounter').textContent = `Bước ${cur + 1} / ${FLAT.length}`;
+  $('scrubFill').style.width = `${((cur + 1) / FLAT.length) * 100}%`;
+  $('formulaStrip').innerHTML = item.scene.formulas.map(f => `<span class="kf-chip">${f}</span>`).join('');
+  renderChapterList();
+
+  if (speakNow) {
+    const nextAdvance = () => {
+      if (!playing) return;
+      if (cur < FLAT.length - 1) {
+        cur++;
+        renderStep(true);
+      } else {
+        playing = false;
+        $('playBtn').textContent = '↺ Xem lại từ đầu';
+      }
+    };
+
+    if (voiceOn && 'speechSynthesis' in window) {
+      const utt = new SpeechSynthesisUtterance(item.step.sub);
+      utt.lang = 'vi-VN';
+      utt.rate = SPEEDS[speedIdx];
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => /vi/i.test(v.lang));
+      if (viVoice) utt.voice = viVoice;
+      let finished = false;
+      utt.onend = () => {
+        if (finished) return;
+        finished = true;
+        autoTimer = setTimeout(nextAdvance, 1100);
+      };
+      utt.onerror = () => {
+        if (finished) return;
+        finished = true;
+        autoTimer = setTimeout(nextAdvance, Math.round(7000 / SPEEDS[speedIdx]));
+      };
+      window.speechSynthesis.speak(utt);
+      // Fallback timer in case browser TTS doesn't fire onend
+      autoTimer = setTimeout(() => {
+        if (!finished && !window.speechSynthesis.speaking) {
+          finished = true;
+          nextAdvance();
+        }
+      }, Math.round(16000 / SPEEDS[speedIdx]));
+    } else {
+      const readMs = Math.max(4500, Math.round((item.step.sub.length * 52) / SPEEDS[speedIdx]));
+      autoTimer = setTimeout(nextAdvance, readMs);
+    }
+  }
+}
+
+$('playBtn').onclick = () => {
+  if (!playing && cur === FLAT.length - 1) cur = 0;
+  playing = !playing;
+  $('playBtn').textContent = playing ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+  if (playing) renderStep(true);
+  else stopPlaybackTimers();
+};
+
+$('prevStepBtn').onclick = () => {
+  if (cur > 0) { cur--; renderStep(playing); }
+};
+$('nextStepBtn').onclick = () => {
+  if (cur < FLAT.length - 1) { cur++; renderStep(playing); }
+};
+$('scrubBar').onclick = e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const ratio = Math.min(0.999, Math.max(0, (e.clientX - rect.left) / rect.width));
+  cur = Math.floor(ratio * FLAT.length);
+  renderStep(playing);
+};
+$('voiceBtn').onclick = () => {
+  voiceOn = !voiceOn;
+  $('voiceBtn').textContent = voiceOn ? '🔊 Giọng đọc: BẬT' : '🔇 Giọng đọc: TẮT';
+  if (playing) renderStep(true);
+};
+$('speedBtn').onclick = () => {
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  $('speedBtn').textContent = `⏩ Tốc độ: ${SPEEDS[speedIdx]}x`;
+  if (playing) renderStep(true);
+};
+$('subBtn').onclick = () => {
+  subOn = !subOn;
+  $('subBtn').textContent = subOn ? '💬 Phụ đề: BẬT' : '💬 Phụ đề: TẮT';
+  $('subtitleText').style.display = subOn ? 'inline-block' : 'none';
+};
+
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); $('playBtn').click(); }
+  else if (e.key === 'ArrowRight') $('nextStepBtn').click();
+  else if (e.key === 'ArrowLeft') $('prevStepBtn').click();
+});
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+renderStep(false);
+</script>
+</body>
+</html>
