@@ -4,101 +4,107 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chuyên Ngành · Học Tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #08080a;
+      --surface: rgba(18, 18, 22, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #d4af37;
+      --gold-soft: #e6c975;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --subtle: #78716c;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: #e2e8f0;
-      background:
-        radial-gradient(800px 460px at 85% 10%, rgba(52, 211, 153, 0.12), transparent 60%),
-        linear-gradient(160deg, #162442 0%, #0b1120 65%);
-      padding: 36px 18px 56px;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: radial-gradient(760px 400px at 80% -5%, rgba(212, 175, 55, 0.1), transparent 65%);
+      line-height: 1.6;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    .nav {
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px 64px; }
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-      font-size: 13.5px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
     }
-    .back {
-      text-decoration: none;
-      color: #cbd5e1;
-      background: rgba(21, 31, 51, 0.85);
-      border: 1px solid #2a3954;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: border-color 0.15s;
-    }
-    .back:hover { border-color: #34d399; color: #fff; }
-    .crumb { color: #64748b; }
-    .crumb a { color: #94a3b8; text-decoration: none; }
-    .crumb a:hover { color: #34d399; }
-    .badge {
+    .back { text-decoration: none; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; transition: color 0.2s; }
+    .back:hover { color: var(--gold-soft); }
+    .crumb { font-size: 12.5px; color: var(--subtle); letter-spacing: 0.04em; }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--gold-soft); }
+    .eyebrow {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #6ee7b7;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
     }
-    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 34px); color: #fff; }
-    .sub { margin: 0 0 28px; color: #94a3b8; font-size: 15px; line-height: 1.55; }
-    .empty {
-      background: rgba(21, 31, 51, 0.88);
-      border: 1.5px dashed #335c54;
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(30px, 4.5vw, 42px);
+      font-weight: 600;
+    }
+    .lead { margin: 0 0 40px; max-width: 540px; font-size: 15px; font-weight: 300; color: var(--muted); }
+    .placeholder {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 32px 24px;
+      padding: 56px 28px;
       text-align: center;
     }
-    .empty-icon { font-size: 40px; margin-bottom: 12px; }
-    .empty h2 { margin: 0 0 8px; font-size: 20px; color: #fff; }
-    .empty p { margin: 0 auto 18px; max-width: 500px; color: #94a3b8; font-size: 14px; line-height: 1.6; }
-    pre {
-      display: inline-block;
-      text-align: left;
+    .divider {
+      width: 44px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+      opacity: 0.7;
+    }
+    .placeholder h2 {
+      margin: 0 0 8px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .placeholder p {
       margin: 0;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: #0b1120;
-      border: 1px solid #26344d;
-      color: #6ee7b7;
-      font-size: 13px;
-      line-height: 1.6;
-      max-width: 100%;
-      overflow-x: auto;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="nav">
-      <a class="back" href="../">← Quay lại Học tập</a>
+  <div class="container">
+    <header class="topbar">
+      <a class="back" href="../">← Học tập</a>
       <div class="crumb"><a href="../../">Trang chủ</a> / <a href="../">Học tập</a> / Chuyên ngành</div>
-    </nav>
+    </header>
 
-    <div class="badge">hoc_tap/chuyen_nganh/</div>
-    <h1>💻 Các Môn Chuyên Ngành</h1>
-    <p class="sub">Khu vực dành riêng cho tài liệu, bài ôn và demo của các môn chuyên ngành CNTT.</p>
+    <span class="eyebrow">Major Courses</span>
+    <h1>Chuyên ngành</h1>
+    <p class="lead">Tài liệu và hệ thống ôn tập các học phần chuyên ngành.</p>
 
-    <div class="empty">
-      <div class="empty-icon">📦</div>
-      <h2>Sẵn sàng thêm môn đầu tiên</h2>
-      <p>Khi muốn đưa một môn chuyên ngành lên (ví dụ Java OOP, CTDL&amp;GT, Mạng máy tính), chỉ cần tạo thư mục con tương ứng bên trong đây.</p>
-      <pre>hoc_tap/chuyen_nganh/
-├── index.html       (trang này)
-└── java-oop/
-    └── index.html   (link: ./java-oop/)</pre>
-    </div>
+    <main class="placeholder">
+      <div class="divider"></div>
+      <h2>Đang cập nhật</h2>
+      <p>Các học phần chuyên ngành sẽ sớm được bổ sung tại đây.</p>
+    </main>
   </div>
 </body>
 </html>

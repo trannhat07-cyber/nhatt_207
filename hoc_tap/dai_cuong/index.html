@@ -4,126 +4,122 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đại Cương · Học Tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #08080a;
+      --surface: rgba(18, 18, 22, 0.85);
+      --surface-hover: rgba(24, 24, 30, 0.96);
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #d4af37;
+      --gold-soft: #e6c975;
+      --gold-border: rgba(212, 175, 55, 0.4);
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --subtle: #78716c;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: #e2e8f0;
-      background:
-        radial-gradient(800px 460px at 20% 10%, rgba(56, 189, 248, 0.16), transparent 60%),
-        linear-gradient(160deg, #162442 0%, #0b1120 65%);
-      padding: 36px 18px 56px;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: radial-gradient(760px 400px at 20% -5%, rgba(212, 175, 55, 0.11), transparent 65%);
+      line-height: 1.6;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    .nav {
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px 64px; }
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-      font-size: 13.5px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
     }
-    .back {
-      text-decoration: none;
-      color: #cbd5e1;
-      background: rgba(21, 31, 51, 0.85);
-      border: 1px solid #2a3954;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: border-color 0.15s;
-    }
-    .back:hover { border-color: #38bdf8; color: #fff; }
-    .crumb { color: #64748b; }
-    .crumb a { color: #94a3b8; text-decoration: none; }
-    .crumb a:hover { color: #38bdf8; }
-    .badge {
+    .back { text-decoration: none; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; transition: color 0.2s; }
+    .back:hover { color: var(--gold-soft); }
+    .crumb { font-size: 12.5px; color: var(--subtle); letter-spacing: 0.04em; }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--gold-soft); }
+    .eyebrow {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
     }
-    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 34px); color: #fff; }
-    .sub { margin: 0 0 28px; color: #94a3b8; font-size: 15px; line-height: 1.55; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(30px, 4.5vw, 42px);
+      font-weight: 600;
     }
+    .lead { margin: 0 0 40px; max-width: 540px; font-size: 15px; font-weight: 300; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
     .card {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       text-decoration: none;
       color: inherit;
-      background: linear-gradient(135deg, rgba(22, 42, 71, 0.96), rgba(21, 31, 51, 0.92));
-      border: 1.5px solid #38bdf8;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
       border-radius: 18px;
-      padding: 24px;
-      transition: transform 0.16s, box-shadow 0.16s;
+      padding: 32px 28px;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(2, 132, 199, 0.22); }
-    .card.dashed {
-      background: rgba(21, 31, 51, 0.7);
-      border: 1.5px dashed #334155;
-      opacity: 0.75;
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
     }
-    .card.dashed:hover { transform: none; box-shadow: none; }
-    .icon { font-size: 34px; margin-bottom: 12px; }
-    .card h2 { margin: 0 0 6px; font-size: 20px; color: #fff; }
-    .card p { margin: 0; font-size: 13.5px; color: #94a3b8; line-height: 1.55; }
-    .chips {
+    .card-num { font-family: "Playfair Display", Georgia, serif; font-size: 12.5px; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 16px; }
+    .card h2 { margin: 0 0 8px; font-family: "Playfair Display", Georgia, serif; font-size: 24px; font-weight: 600; }
+    .card p { margin: 0 0 24px; font-size: 14px; font-weight: 300; color: var(--muted); }
+    .card-foot {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
-    }
-    .chip {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="nav">
-      <a class="back" href="../">← Quay lại Học tập</a>
+  <div class="container">
+    <header class="topbar">
+      <a class="back" href="../">← Học tập</a>
       <div class="crumb"><a href="../../">Trang chủ</a> / <a href="../">Học tập</a> / Đại cương</div>
-    </nav>
+    </header>
 
-    <div class="badge">hoc_tap/dai_cuong/</div>
-    <h1>📚 Các Môn Đại Cương</h1>
-    <p class="sub">Tổng hợp web ôn thi, lý thuyết và tài liệu cho các học phần đại cương.</p>
+    <span class="eyebrow">General Education</span>
+    <h1>Đại cương</h1>
+    <p class="lead">Chọn môn học để mở trực tiếp trang ôn tập.</p>
 
-    <div class="grid">
+    <main class="grid">
       <a class="card" href="./KTCT/">
-        <div class="icon">🎯</div>
-        <h2>KTCT Mác – Lênin</h2>
-        <p>Ôn thi Chương 3–6 với giải thích chi tiết từng đáp án sai, tối ưu cho cả điện thoại &amp; máy tính.</p>
-        <div class="chips">
-          <span class="chip">1.210 câu Quiz</span>
-          <span class="chip">Lý thuyết</span>
-          <span class="chip">Video Ch.3</span>
+        <div>
+          <div class="card-num">01 · KTCT</div>
+          <h2>Kinh tế chính trị Mác – Lênin</h2>
+          <p>Hệ thống trắc nghiệm, lý thuyết trọng tâm và video mô phỏng công thức.</p>
+        </div>
+        <div class="card-foot">
+          <span>Chương 3 – 6</span>
+          <span>Mở môn học →</span>
         </div>
       </a>
-
-      <div class="card dashed">
-        <div class="icon">➕</div>
-        <h2>Thêm môn đại cương</h2>
-        <p>Sau này có môn mới chỉ cần tạo thêm 1 thư mục con bên cạnh <code>KTCT/</code> rồi thêm thẻ link vào đây.</p>
-      </div>
-    </div>
+    </main>
   </div>
 </body>
 </html>
