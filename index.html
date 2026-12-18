@@ -1,89 +1,835 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn Thi KTCT Mác – Lênin (Mobile Hub)</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at 20% 10%, #172540 0%, #0b1120 75%);
-    color: #e2e8f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 16px;
-  }
-  .wrap { width: 100%; max-width: 560px; }
-  .head { text-align: center; margin-bottom: 24px; }
-  .badge {
-    display: inline-block;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #38bdf8;
-    background: rgba(56,189,248,0.14);
-    border: 1px solid rgba(56,189,248,0.35);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-  h1 { margin: 0 0 6px; font-size: 24px; color: #fff; }
-  .sub { color: #94a3b8; font-size: 14px; }
-  .grid { display: flex; flex-direction: column; gap: 14px; }
-  .card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    text-decoration: none;
-    background: #151f33;
-    border: 1.5px solid #2a3954;
-    border-radius: 16px;
-    padding: 18px;
-    color: #e2e8f0;
-    transition: transform .15s, border-color .15s;
-  }
-  .card:hover, .card:active { transform: translateY(-2px); border-color: #38bdf8; }
-  .card.primary { border-color: #38bdf8; background: linear-gradient(135deg, #162a47, #151f33); }
-  .icon { font-size: 34px; flex: 0 0 44px; text-align: center; }
-  .title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-  .desc { font-size: 13.5px; color: #94a3b8; line-height: 1.45; }
-  .footer { text-align: center; margin-top: 22px; font-size: 12.5px; color: #64748b; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trần Nhật · Digital Workspace &amp; Study Hub</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --card: rgba(17, 25, 43, 0.78);
+      --card-hover: rgba(22, 33, 56, 0.94);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --sky: #38bdf8;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 440px at 15% -5%, rgba(56, 189, 248, 0.15), transparent 60%),
+        radial-gradient(780px 420px at 88% 5%, rgba(129, 140, 248, 0.13), transparent 58%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: auto, auto, 36px 36px, 36px 36px;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      transition: border-color 0.16s, background 0.16s;
+    }
+
+    .gh-btn:hover {
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    h1 span {
+      background: linear-gradient(95deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 640px;
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+
+    /* Toolbar: Search + Filter Tabs */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 28px 0 26px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(13, 20, 36, 0.85);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .tab {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .tab:hover { color: var(--text); }
+
+    .tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--sky);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.32);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(13, 20, 36, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 38px 9px 36px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+      pointer-events: none;
+    }
+
+    .kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      background: rgba(30, 41, 59, 0.5);
+      pointer-events: none;
+    }
+
+    /* Featured Spotlight */
+    .spotlight {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(14, 34, 63, 0.92), rgba(17, 25, 43, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .spotlight-left {
+      max-width: 600px;
+    }
+
+    .spot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .spotlight h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      letter-spacing: -0.01em;
+    }
+
+    .spotlight p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .chip-link:hover {
+      border-color: var(--sky);
+      color: #fff;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--sky);
+      color: #070b14;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+    }
+
+    .panel.personal:hover { border-color: rgba(167, 139, 250, 0.5); }
+    .panel.study:hover { border-color: rgba(56, 189, 248, 0.5); }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .personal .icon-badge {
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      color: var(--violet);
+    }
+
+    .study .icon-badge {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--sky);
+    }
+
+    .path-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--subtle);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .panel h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .panel-desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .module-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(11, 17, 32, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+
+    .module-item:hover {
+      transform: translateX(3px);
+      background: rgba(19, 29, 51, 0.92);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .personal .module-item:hover {
+      border-color: rgba(167, 139, 250, 0.5);
+    }
+
+    .module-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .module-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .module-hint {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .badge-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: rgba(52, 211, 153, 0.13);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .badge-count.ready {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.24);
+    }
+
+    .panel-footer-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.45);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .panel-footer-link:hover {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(148, 163, 184, 0.38);
+    }
+
+    /* Directory Architecture Map */
+    .arch-card {
+      margin-top: 24px;
+      background: rgba(13, 20, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+    }
+
+    .arch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .arch-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .arch-sub {
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .tree-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tree-node {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      text-decoration: none;
+      color: var(--muted);
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tree-node:hover {
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      margin-top: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="head">
-      <div class="badge">KTCT MÁC – LÊNIN · CHƯƠNG 3 – 6</div>
-      <h1>📚 Cổng Ôn Thi KTCT</h1>
-      <div class="sub">Tối ưu cho điện thoại &amp; máy tính · Dữ liệu lưu trực tiếp trên máy</div>
+  <div class="container">
+    <nav class="topbar">
+      <a class="brand" href="./">
+        <div class="brand-mark">TN</div>
+        <div class="brand-text">
+          <span class="brand-title">Trần Nhật · Hub</span>
+          <span class="brand-sub">nhatt_207 · Personal &amp; Academic Portal</span>
+        </div>
+      </a>
+      <div class="top-actions">
+        <span class="status-pill"><span class="status-dot"></span> GitHub Pages Live</span>
+        <a class="gh-btn" href="https://github.com/trannhat07-cyber/nhatt_207" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          Repository
+        </a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Workspace Architecture</div>
+      <h1>Hệ Thống Lưu Trữ <span>Cá Nhân &amp; Học Tập</span></h1>
+      <p class="lead">
+        Cổng điều hướng tập trung cho toàn bộ dự án cá nhân, học phần đại cương và chuyên ngành CNTT — cấu trúc phân tầng rõ ràng, tra cứu tức thì trên mọi thiết bị.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Phân loại nội dung">
+        <button class="tab active" data-filter="all">Tất cả</button>
+        <button class="tab" data-filter="personal">Cá nhân</button>
+        <button class="tab" data-filter="study">Học tập</button>
+      </div>
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Tìm nhanh môn học, dự án..." autocomplete="off" />
+        <span class="kbd">/</span>
+      </div>
     </div>
-    <div class="grid">
-      <a class="card primary" href="quiz.html">
-        <div class="icon">🎯</div>
-        <div>
-          <div class="title">Làm Trắc Nghiệm (1.210 câu)</div>
-          <div class="desc">Đủ Ch.3, 4, 5, 6 + 300 câu Công thức &amp; Bẫy na ná + 50 câu Trọng tâm Ch.4 + 50 câu Đề &amp; Công thức Ch.3. Có giải thích riêng từng đáp án sai!</div>
+
+    <!-- Spotlight: KTCT -->
+    <section class="spotlight searchable" data-group="study" data-keywords="ktct kinh te chinh tri mac lenin dai cuong quiz trac nghiem ly thuyet video">
+      <div class="spotlight-left">
+        <div class="spot-tag">Học phần nổi bật · Đại cương</div>
+        <h2>Cổng Ôn Thi Kinh Tế Chính Trị Mác – Lênin</h2>
+        <p>Bộ 1.210 câu trắc nghiệm Chương 3–6 có giải thích từng đáp án sai, hệ thống lý thuyết – từ điển thuật ngữ và video mô phỏng 14 công thức Chương 3.</p>
+        <div class="quick-chips">
+          <a class="chip-link" href="./hoc_tap/dai_cuong/KTCT/quiz.html">Trắc nghiệm (1.210 câu)</a>
+          <a class="chip-link" href="./hoc_tap/dai_cuong/KTCT/ly-thuyet.html">Lý thuyết &amp; Từ điển</a>
+          <a class="chip-link" href="./hoc_tap/dai_cuong/KTCT/video.html">Video 14 công thức</a>
         </div>
+      </div>
+      <a class="btn-primary" href="./hoc_tap/dai_cuong/KTCT/">
+        Mở cổng KTCT
+        <span aria-hidden="true">→</span>
       </a>
-      <a class="card" href="ly-thuyet.html">
-        <div class="icon">📖</div>
+    </section>
+
+    <!-- Main 2-Column Hub -->
+    <main class="grid">
+      <!-- Personal -->
+      <article class="panel personal searchable" data-group="personal" data-keywords="ca nhan du an project portfolio san pham">
         <div>
-          <div class="title">Lý Thuyết &amp; Từ Điển Từ Khó</div>
-          <div class="desc">Trọn bộ 4 chương + Bảng 2025–2030–2045 + Bảng Cấu trúc + 40 thuật ngữ đời thường dễ nhớ.</div>
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <div class="icon-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Không gian Cá nhân</h3>
+                <div class="panel-sub">Sản phẩm tự làm &amp; thử nghiệm</div>
+              </div>
+            </div>
+            <span class="path-code">/ca_nhan</span>
+          </div>
+          <p class="panel-desc">
+            Khu vực độc lập lưu trữ các dự án web, mini-app, công cụ cá nhân và trang hồ sơ riêng ngoài chương trình học trên lớp.
+          </p>
+          <div class="module-list">
+            <a class="module-item" href="./ca_nhan/du_an/">
+              <div class="module-meta">
+                <span class="module-name">Dự án cá nhân</span>
+                <span class="module-hint">ca_nhan/du_an/ · Các sản phẩm tự xây dựng</span>
+              </div>
+              <span class="badge-count ready">Sẵn sàng</span>
+            </a>
+          </div>
         </div>
-      </a>
-      <a class="card" href="video.html">
-        <div class="icon">🎬</div>
+        <a class="panel-footer-link" href="./ca_nhan/">
+          <span>Truy cập mục Cá nhân</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <!-- Study -->
+      <article class="panel study searchable" data-group="study" data-keywords="hoc tap dai cuong chuyen nganh ktct java oop cntt mon hoc">
         <div>
-          <div class="title">Video Mô Phỏng 14 Công Thức Ch.3</div>
-          <div class="desc">Học thuộc trọn 14 công thức qua câu chuyện Quán Cà Phê 100 triệu (có giọng đọc &amp; phụ đề).</div>
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <div class="icon-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Kho Học tập</h3>
+                <div class="panel-sub">Đại cương &amp; Chuyên ngành</div>
+              </div>
+            </div>
+            <span class="path-code">/hoc_tap</span>
+          </div>
+          <p class="panel-desc">
+            Hệ thống ôn tập chia tách rõ giữa khối kiến thức nền tảng đại cương và các học phần cốt lõi chuyên ngành.
+          </p>
+          <div class="module-list">
+            <a class="module-item" href="./hoc_tap/dai_cuong/">
+              <div class="module-meta">
+                <span class="module-name">Khối Đại cương</span>
+                <span class="module-hint">hoc_tap/dai_cuong/ · Đang có KTCT Mác – Lênin</span>
+              </div>
+              <span class="badge-count">1 học phần</span>
+            </a>
+            <a class="module-item" href="./hoc_tap/chuyen_nganh/">
+              <div class="module-meta">
+                <span class="module-name">Khối Chuyên ngành</span>
+                <span class="module-hint">hoc_tap/chuyen_nganh/ · Java OOP, CTDL, Mạng...</span>
+              </div>
+              <span class="badge-count ready">Sẵn sàng</span>
+            </a>
+          </div>
         </div>
-      </a>
+        <a class="panel-footer-link" href="./hoc_tap/">
+          <span>Truy cập mục Học tập</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </main>
+
+    <div id="emptySearch" class="empty-search">
+      Không tìm thấy mục nào khớp từ khóa. Hãy thử gõ <strong>KTCT</strong>, <strong>dự án</strong>, <strong>đại cương</strong> hoặc <strong>chuyên ngành</strong>.
     </div>
-    <div class="footer">Chúc bạn thi KTCT thật bén! 💪</div>
+
+    <!-- Quick Directory Map -->
+    <section class="arch-card">
+      <div class="arch-header">
+        <span class="arch-title">Sơ đồ đường dẫn nhanh</span>
+        <span class="arch-sub">Bấm vào từng nhánh để đi thẳng tới thư mục tương ứng</span>
+      </div>
+      <div class="tree-links">
+        <a class="tree-node" href="./">/ (Trang chủ)</a>
+        <a class="tree-node" href="./ca_nhan/">/ca_nhan/</a>
+        <a class="tree-node" href="./ca_nhan/du_an/">/ca_nhan/du_an/</a>
+        <a class="tree-node" href="./hoc_tap/">/hoc_tap/</a>
+        <a class="tree-node" href="./hoc_tap/dai_cuong/">/hoc_tap/dai_cuong/</a>
+        <a class="tree-node" href="./hoc_tap/dai_cuong/KTCT/">/hoc_tap/dai_cuong/KTCT/</a>
+        <a class="tree-node" href="./hoc_tap/chuyen_nganh/">/hoc_tap/chuyen_nganh/</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Trần Nhật · Tổ chức trên GitHub Pages</span>
+      <span>Nhấn phím <strong>/</strong> để tìm kiếm nhanh</span>
+    </footer>
   </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const searchInput = document.getElementById('searchInput');
+    const items = document.querySelectorAll('.searchable');
+    const emptySearch = document.getElementById('emptySearch');
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      items.forEach(el => {
+        const groupMatch = currentFilter === 'all' || el.dataset.group === currentFilter;
+        const text = (el.textContent + ' ' + (el.dataset.keywords || '')).toLowerCase();
+        const queryMatch = !q || text.includes(q);
+        const show = groupMatch && queryMatch;
+        el.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+
+      emptySearch.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  </script>
 </body>
 </html>

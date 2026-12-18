@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Tập · Nhật</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #e2e8f0;
+      background:
+        radial-gradient(800px 460px at 15% 10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        linear-gradient(160deg, #162442 0%, #0b1120 65%);
+      padding: 36px 18px 56px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+    }
+    .back {
+      text-decoration: none;
+      color: #cbd5e1;
+      background: rgba(21, 31, 51, 0.85);
+      border: 1px solid #2a3954;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: border-color 0.15s;
+    }
+    .back:hover { border-color: #38bdf8; color: #fff; }
+    .crumb { color: #64748b; }
+    .crumb a { color: #94a3b8; text-decoration: none; }
+    .crumb a:hover { color: #38bdf8; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 34px); color: #fff; }
+    .sub { margin: 0 0 28px; color: #94a3b8; font-size: 15px; line-height: 1.55; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(21, 31, 51, 0.9);
+      border: 1px solid #2a3954;
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .card.primary {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(22, 42, 71, 0.95), rgba(21, 31, 51, 0.92));
+    }
+    .icon { font-size: 34px; margin-bottom: 12px; }
+    .card h2 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+    .card p { margin: 0; font-size: 14px; color: #94a3b8; line-height: 1.55; }
+    .meta {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .meta.muted { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="back" href="../">← Quay lại Trang chủ</a>
+      <div class="crumb"><a href="../">Trang chủ</a> / Học tập</div>
+    </nav>
+
+    <div class="badge">hoc_tap/</div>
+    <h1>🎓 Kho Học Tập</h1>
+    <p class="sub">Phân tách rõ các môn Đại cương và Chuyên ngành để dễ tra cứu và ôn thi.</p>
+
+    <div class="grid">
+      <a class="card primary" href="./dai_cuong/">
+        <div class="icon">📚</div>
+        <h2>Đại cương</h2>
+        <p>Kinh tế chính trị (KTCT), Triết học, Pháp luật đại cương và các môn nền tảng.</p>
+        <span class="meta">Đang có: KTCT (1.210 câu) →</span>
+      </a>
+
+      <a class="card" href="./chuyen_nganh/">
+        <div class="icon">💻</div>
+        <h2>Chuyên ngành</h2>
+        <p>Lập trình Java OOP, Cấu trúc dữ liệu, Cơ sở dữ liệu, Mạng máy tính...</p>
+        <span class="meta muted">Sẵn sàng thêm môn mới →</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

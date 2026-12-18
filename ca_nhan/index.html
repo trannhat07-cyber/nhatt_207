@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Không Gian Cá Nhân · Trần Nhật</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(17, 25, 43, 0.82);
+      --border: rgba(148, 163, 184, 0.15);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(820px 420px at 15% -5%, rgba(167, 139, 250, 0.16), transparent 60%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: auto, 36px 36px, 36px 36px;
+      padding: 32px 20px 60px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .back {
+      text-decoration: none;
+      color: #cbd5e1;
+      background: rgba(17, 25, 43, 0.85);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .back:hover { border-color: var(--violet); color: #fff; }
+    .crumb { color: var(--subtle); }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--violet); }
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.02em; }
+    .sub { margin: 0 0 30px; color: var(--muted); font-size: 15px; max-width: 580px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(167, 139, 250, 0.55); }
+    .card.dashed { border-style: dashed; opacity: 0.72; }
+    .card.dashed:hover { transform: none; border-color: var(--border); }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      color: var(--violet);
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 19px; }
+    .card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .action { font-size: 13px; font-weight: 700; color: #c4b5fd; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="back" href="../">← Quay lại Trang chủ</a>
+      <div class="crumb"><a href="../">Trang chủ</a> / Cá nhân</div>
+    </nav>
+
+    <div class="badge">/ca_nhan</div>
+    <h1>Không Gian Cá Nhân</h1>
+    <p class="sub">Khu vực tập hợp các dự án độc lập, sản phẩm thử nghiệm và những trang tiện ích riêng.</p>
+
+    <div class="grid">
+      <a class="card" href="./du_an/">
+        <div>
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </div>
+          <h2>Dự án cá nhân</h2>
+          <p>Danh mục các ứng dụng web, công cụ tự động hóa và mini-project tự phát triển.</p>
+        </div>
+        <span class="action">Mở danh mục dự án →</span>
+      </a>
+
+      <div class="card dashed">
+        <div>
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <h2>Mở rộng thêm mục mới</h2>
+          <p>Tạo thêm thư mục như <code>cv/</code> hoặc <code>notes/</code> bên trong <code>ca_nhan/</code> bất cứ lúc nào.</p>
+        </div>
+        <span class="action" style="color:#64748b;">Chờ khởi tạo</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

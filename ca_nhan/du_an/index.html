@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự Án Cá Nhân · Trần Nhật</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(17, 25, 43, 0.82);
+      --border: rgba(148, 163, 184, 0.15);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(820px 420px at 85% -5%, rgba(167, 139, 250, 0.16), transparent 60%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: auto, 36px 36px, 36px 36px;
+      padding: 32px 20px 60px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .back {
+      text-decoration: none;
+      color: #cbd5e1;
+      background: rgba(17, 25, 43, 0.85);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .back:hover { border-color: var(--violet); color: #fff; }
+    .crumb { color: var(--subtle); }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    .crumb a:hover { color: var(--violet); }
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.02em; }
+    .sub { margin: 0 0 28px; color: var(--muted); font-size: 15px; max-width: 600px; }
+    .empty-card {
+      background: var(--card);
+      border: 1px dashed rgba(167, 139, 250, 0.35);
+      border-radius: 20px;
+      padding: 34px 26px;
+    }
+    .empty-card h2 { margin: 0 0 8px; font-size: 19px; }
+    .empty-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 580px; }
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #050811;
+      border: 1px solid var(--border);
+      color: #c4b5fd;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="back" href="../">← Quay lại Cá nhân</a>
+      <div class="crumb"><a href="../../">Trang chủ</a> / <a href="../">Cá nhân</a> / Dự án</div>
+    </nav>
+
+    <div class="badge">/ca_nhan/du_an</div>
+    <h1>Danh Mục Dự Án Cá Nhân</h1>
+    <p class="sub">Mỗi dự án đặt trong một thư mục con riêng để giữ đường dẫn sạch sẽ và không xung đột tài nguyên.</p>
+
+    <div class="empty-card">
+      <h2>Khởi tạo dự án đầu tiên</h2>
+      <p>Khi muốn đưa một dự án mới lên, chỉ cần tạo thư mục con bên trong <code>ca_nhan/du_an/</code> theo mẫu dưới đây rồi đẩy lên GitHub:</p>
+      <pre>ca_nhan/du_an/
+├── index.html          # Trang danh sách dự án hiện tại
+└── ten-du-an-moi/
+    └── index.html      # Truy cập tại: ./ten-du-an-moi/</pre>
+    </div>
+  </div>
+</body>
+</html>
